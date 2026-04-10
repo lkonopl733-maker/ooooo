@@ -1,0 +1,114 @@
+:root {
+  --primary-color: #3498db;
+  --accent-color: #e74c3c;
+  --text-color: #2c3e50;
+  --bg-light: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+  --bg-dark: linear-gradient(135deg, #2c3e50, #1a2533);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg-light);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.6s ease;
+}
+
+body.dark-mode {
+  background: var(--bg-dark);
+  color: #ecf0f1;
+}
+
+/*титульний заголовок */
+.container {
+  text-align: center;
+  max-width: 1280px;
+  width: 100%;
+}
+
+.title {
+  font-size: 2.6rem;
+  font-weight: 700;
+  margin-bottom: 80px;
+  color: inherit;
+}
+
+/* TOGGLE SWITCH  */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+}
+
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 68px;
+  height: 34px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Слайдер (фон перемикача) */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #bdc3c7;
+  border-radius: 50px;
+  transition: all 0.4s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Кружечок */
+.slider::before {
+  content: "";
+  position: absolute;
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: #fff;
+  border-radius: 50%;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* Стан :checked */
+input:checked + .slider {
+  background-color: #3498db;
+}
+
+input:checked + .slider::before {
+  transform: translateX(34px); /* Плавний зсув кружечка */
+}
+
+/* Текст поруч з перемикачем */
+.label-text {
+  font-size: 1.4rem;
+  font-weight: 600;
+  min-width: 140px;
+  text-align: left;
+}
+
+/* Анімація для темної теми */
+body.dark-mode .slider {
+  background-color: #e74c3c;
+}
